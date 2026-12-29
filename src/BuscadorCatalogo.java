@@ -9,6 +9,18 @@ public class BuscadorCatalogo {
     public int ordenarYBuscar(int[] codigos, int codigoObjetivo) {
         int[] copia = Arrays.copyOf(codigos, codigos.length);
         algoritmos.quickSort(copia);
+        int izquierda = 0;
+        int derecha = copia.length - 1;
+        while (izquierda <= derecha) {
+            int medio = izquierda + (derecha - izquierda) / 2;
+            if (copia[medio] == codigoObjetivo) {
+                return medio;
+            } else if (copia[medio] < codigoObjetivo) {
+                izquierda = medio + 1;
+            } else {
+                derecha = medio - 1;
+            }
+        }
         return -1;
     }
 }
